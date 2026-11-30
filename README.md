@@ -1,58 +1,415 @@
-# CompanyOS — frontend + backend + AI engine
+# COMPANYOS — HOMINGO HACKATHON EDITION 01
+## Track: Agents | Challenge: The Full-Stack AI Firm
+## Team: PRAGYASTRA
 
-| Service | Folder | Port | Talks to |
-|---|---|---|---|
-| Frontend (React/Vite) | `frontend/` | 5173 | backend only (`VITE_API_URL`) |
-| Backend (Express/Mongo) | `backend/` | 5000 | MongoDB, AI engine (`AI_ENGINE_URL` + `x-service-secret`) |
-| AI engine (LangGraph) | `ai-engine/` | 8000 | MongoDB; accepts only calls carrying the shared secret |
+You are a Senior AI Architect, Full-Stack Engineer, Autonomous Agent Engineer, and Technical Documentation Specialist.
 
-The browser never calls the AI engine. `AI_ENGINE_SECRET` must be identical in `backend/.env` and `ai-engine/.env`.
+Your mission is to inspect the entire CompanyOS repository and CORRECT ALL README AND DOCUMENTATION FILES to accurately represent the Homingo Hackathon Edition 01 challenge.
 
-Full documentation lives in [`documentation/`](documentation/README.md): installation, PowerShell commands, authentication & roles, the A2 service-job lifecycle, the eight professional services, the A2 service-workflow engine, API, AI integration, payments, database & backups, testing, and the implementation reports.
+Repository:
+`C:\Users\omkar\Desktop\companyosFSD`
 
-## Run it
-```
-npm run setup        # writes the 3 .env files with matching secrets
-npm run install:all
-npm run dev          # starts all three (MongoDB must be running on 127.0.0.1:27017)
-npm run check        # in another terminal: proves the three are connected
-```
-Or with Docker: `AI_ENGINE_SECRET=$(openssl rand -hex 32) JWT_SECRET=$(openssl rand -hex 32) docker compose up --build`
+GitHub:
+`https://github.com/Omkar200583/CompanyOS`
 
-Optional: put a `GROQ_API_KEY` in `ai-engine/.env` for live LLM answers; without it the engine uses its offline rule-based fallbacks.
+---
 
-## Changed in this version
-- **A2 service-specific autonomous workflows implemented** (see `documentation/SERVICE-WORKFLOWS.md` and `documentation/IMPLEMENTATION-REPORT-SERVICE-WORKFLOWS.md`): Bookkeeping, Tax Preparation, Compliance, Insurance Claims, Recruitment, Customer Support, Financial Reporting (and Invoice Processing delegation) now execute as dedicated multi-step LangGraph workflows with deterministic logic, MongoDB-persisted step progress, human approval/clarification pauses, verification gates and audited deliverables.
-- Service-request submit runs the mapped service workflow; customers see live per-step AI progress, pending information/approval requests and engine deliverables on the request-tracking page; staff decide approvals from the new decision endpoint.
-- Honest-failure rules enforced and tested: engine failure ⇒ job FAILED + retry; verification failure ⇒ no deliverables; tax packages always `NOT_FILED`, insurance packages always `NOT_SUBMITTED`; compliance only evaluates firm-configured rules; recruitment strips protected characteristics before scoring.
-- Test evidence (executed, see `TESTING_REPORT.md`): backend **141/141**, AI engine **100 passed + 2 OCR skips**, frontend **63/63**, all typechecks and production builds pass.
-- AI engine test expectations updated for the 10-node graph (client_success + domain_specialist were added without updating tests).
-- Backend no longer answers 500 to client-side upload mistakes: Multer errors map to 400/413.
-- Frontend bundle split into cacheable vendor chunks (1,138 KB single file → app 566 KB + react 156 KB + charts 332 KB + misc 82 KB).
-- AI engine down no longer produces a fake "completed" deliverable: the request becomes `FAILED` (with `failureReason`), the API answers 502, the customer sees a Retry button, and re-submitting re-runs it.
-- Sign-up pages for admin, manager, employee (customer and vendor already had one), all linked to the sign-in pages and to each other.
-- New `POST /auth/request-access`: manager/employee sign-up creates an **inactive** account in the named firm; an admin activates it (Admin → Users, `PATCH /users/:id {isActive:true}`) and can adjust the role. No token is issued before approval.
-- `FRONTEND_URL` default fixed to the Vite port 5173 (production CORS uses it).
+# 1. UNDERSTAND THE ACTUAL HACKATHON CHALLENGE
 
-## Still open (needs external services / your decision)
-- Groq live inference: add a `GROQ_API_KEY` to `ai-engine/.env`; without it the engine uses its offline rule-based fallbacks (all tests cover the fallback path).
-- Razorpay and SMTP delivery need real credentials to be exercised end to end.
-- Reviewer sign-off: only admin and manager may use the workbench decision routes, so accountants and expert reviewers cannot complete sign-off. Decide who may sign off, then change the role guard and add a test per role.
+The challenge is:
 
-## First-time order (important)
-A fresh database has no firm, so customers and vendors cannot sign up yet. Do this once:
-1. Open `/admin/register` → create the admin account and the firm → you land on the Admin dashboard.
-2. Now `/user/register` (customer) and `/vendor/register` (vendor) work and open their own dashboards.
-3. Managers/employees sign up at `/manager/register` or `/employee/register`; the admin activates them in Admin → Users.
+### THE FULL-STACK AI FIRM
 
-Customer sign-up is `POST /clients/register` (client organization + CLIENT_ADMIN under the first firm).
+The obvious move is to sell AI tools to accountants, lawyers, and recruiters.
 
-## If `/auth/request-access` returns 404
-Two possible causes: (1) the backend process is an old copy — stop it and start `backend/` from this project; (2) the firm name you typed doesn't exist. The browser console only shows "404"; open the Network tab → the response says which. Leave the firm field empty to join the default firm.
+The bigger move is to become the firm itself.
 
-## This pass (see `AUDIT-A2-CORRECTIONS.md`)
-Magic-byte upload verification, Financial Reporting catalog service, additive catalog seeding, `.gitignore`, injection tests, `scripts/e2e-live.mjs`. Backend 152/152, AI engine 100 + 2 skipped, frontend 63/63.
+An agent-run company should deliver the service itself:
 
+- Bookkeeping
+- Tax filing
+- Compliance
+- Insurance claims
+- Hiring and recruitment
+- Customer support
 
-## Follow-up integration correction
-The Firm Operations work-item endpoint now calls the AI Engine's registered service-workflow or agent endpoint through the backend service client. It no longer calls the nonexistent `/workflows/execute` endpoint or marks an unexecuted job as completed. See `AUDIT-CORRECTIONS-PHASE1.md`; rerun backend typecheck and live integration tests before deployment.
+Agents should perform the complete service that traditional firms are paid to deliver, not just one small step.
+
+Humans should participate only in decisions requiring judgment, authorization, review, or legal responsibility.
+
+The business opportunity is to:
+- Reduce service delivery costs.
+- Deliver services faster.
+- Automate repetitive professional work.
+- Serve customers who cannot afford traditional firms.
+- Make complete service delivery possible through coordinated AI agents.
+
+### Hackathon information
+
+- Event: Homingo Hackathon Edition 01
+- Track: Agents
+- Team: PRAGYASTRA
+- Event dates: 21 November – 6 December 2026
+- Submission opening: 4 December 2026
+
+Make this challenge the central foundation of CompanyOS documentation.
+
+---
+
+# 2. REPOSITION COMPANYOS
+
+The main positioning must be:
+
+**CompanyOS — The Full-Stack AI Firm**
+
+Description:
+
+CompanyOS is an AI-powered service company platform where coordinated autonomous AI agents manage end-to-end business service delivery. Customers submit requirements, AI agents process documents and execute business workflows, managers coordinate human employees, and authorized humans handle decisions requiring judgment. The platform manages the service lifecycle through final deliverable generation and customer delivery.
+
+IMPORTANT:
+
+CompanyOS must not be described merely as:
+- Invoice management software.
+- Accounting dashboard.
+- Employee management system.
+- ERP software.
+- AI chatbot.
+- A collection of unrelated AI tools.
+
+These may be individual modules, but the central product is an AI-operated service firm.
+
+---
+
+# 3. INSPECT THE COMPLETE SOURCE CODE FIRST
+
+Inspect all existing project files before changing documentation.
+
+Folders:
+- frontend
+- backend
+- ai-engine
+- documentation
+- scripts
+- Root configuration files
+
+Inspect every important:
+- React component.
+- Page and dashboard.
+- API route.
+- Controller.
+- Service.
+- Database model.
+- Middleware.
+- AI agent.
+- LangGraph workflow.
+- Prompt.
+- Integration.
+- Test.
+- Configuration.
+
+Document what actually exists.
+
+Do not invent autonomous capabilities or claim incomplete modules are operational.
+
+---
+
+# 4. CORRECT EVERY README FILE
+
+Find all README files in the repository.
+
+Use PowerShell or equivalent file discovery to identify them.
+
+Correct:
+- Root README.md
+- Frontend README files
+- Backend README files
+- AI engine README files
+- Documentation README files
+- Other module-level README files
+
+Each README should explain its module's contribution to the Full-Stack AI Firm.
+
+The root README must be the central project guide.
+
+All module-level README files must link back to the root README and relevant architecture documentation.
+
+Do not delete useful existing technical information.
+
+---
+
+# 5. EXPLAIN THE COMPLETE AI-OPERATED BUSINESS
+
+Document the actual service lifecycle:
+
+1. Customer registers.
+2. Customer submits a service request.
+3. CompanyOS identifies the requested service.
+4. Customer uploads required documents.
+5. AI agents examine and verify available documents.
+6. The system identifies missing information.
+7. Admin or authorized automation routes the service request.
+8. Manager coordinates the service delivery.
+9. Tasks are created and assigned to employees where human work is needed.
+10. AI agents execute the automated business operations.
+11. Employees perform required human tasks.
+12. Manager reviews submitted work.
+13. AI agents perform applicable verification and compliance checks.
+14. Authorized humans make decisions requiring judgment.
+15. The system prepares the final deliverable.
+16. Customer receives a notification.
+17. Customer accesses the final deliverable.
+18. Service status and completion are recorded.
+
+For every stage, identify the actual source files, API endpoints, database models, agents, and frontend pages involved.
+
+Show missing or incomplete stages honestly.
+
+---
+
+# 6. DOCUMENT THE COMPLETE AI AGENT SYSTEM
+
+Inspect all actual agents.
+
+For each agent, document:
+
+| Agent | Business responsibility | Input | Processing | Output | Next stage |
+|---|---|---|---|---|---|
+
+Explain:
+- Agent orchestration.
+- Agent communication.
+- Shared state.
+- LLM integration.
+- Tool usage.
+- Document processing.
+- Verification.
+- Finance operations.
+- Compliance operations.
+- Approval management.
+- Reporting.
+- Error handling.
+- Human intervention.
+
+Most importantly, explain how multiple agents work together to deliver a complete service instead of operating as isolated tools.
+
+---
+
+# 7. DOCUMENT COMPLETE BUSINESS SERVICE EXAMPLES
+
+Explain how CompanyOS could deliver the following services.
+
+### A. Bookkeeping
+
+Customer documents
+→ Invoice extraction
+→ Transaction classification
+→ Financial verification
+→ Exception handling
+→ Human review where necessary
+→ Financial reports
+→ Customer delivery.
+
+### B. Tax Filing
+
+Customer registration
+→ Tax document collection
+→ Data extraction
+→ Tax calculations
+→ Validation
+→ Authorized human review and approval
+→ Filing through an authorized integration
+→ Filing confirmation
+→ Customer delivery.
+
+### C. Compliance
+
+Compliance request
+→ Requirement identification
+→ Document collection
+→ Verification
+→ Deadline monitoring
+→ Exception handling
+→ Human approval where necessary
+→ Compliance report
+→ Customer delivery.
+
+### D. Insurance Claims
+
+Claim submission
+→ Document collection
+→ Claim information extraction
+→ Policy and evidence verification
+→ Claim preparation
+→ Human judgment and authorization
+→ Submission through authorized channels
+→ Status tracking
+→ Customer notification.
+
+### E. Hiring and Recruitment
+
+Employer request
+→ Job requirement analysis
+→ Candidate applications
+→ Resume extraction
+→ Candidate matching
+→ Shortlisting
+→ Human interview and hiring decisions
+→ Offer preparation
+→ Candidate communication.
+
+### F. Customer Support
+
+Customer inquiry
+→ Intent detection
+→ Context retrieval
+→ AI response
+→ Issue resolution
+→ Escalation when required
+→ Customer feedback.
+
+IMPORTANT:
+These are reference service workflows for the challenge.
+
+Clearly label which are implemented in CompanyOS, which are partially implemented, and which are future extensions.
+
+Never present a conceptual workflow as an operational feature.
+
+---
+
+# 8. EXPLAIN THE FIVE COMPANYOS DASHBOARDS
+
+Document the actual capabilities of:
+
+1. Admin
+2. Manager
+3. Employee
+4. Customer
+5. Vendor
+
+Explain how these roles support the operation of an AI-run service company.
+
+Show how information and work move between them.
+
+Include a permission matrix and role interaction flowchart.
+
+---
+
+# 9. ADD REQUIRED VISUAL MERMAID DIAGRAMS TO THE ROOT README
+
+Create GitHub-compatible Mermaid diagrams for:
+
+1. Full-Stack AI Firm architecture.
+2. Complete customer-to-deliverable lifecycle.
+3. AI agent orchestration.
+4. Human and AI collaboration.
+5. Manager and employee coordination.
+6. Five-role interaction.
+7. Service request lifecycle.
+8. Document processing lifecycle.
+9. Approval and exception handling.
+10. Finance and payment workflow.
+11. Backend and AI-engine integration.
+12. Database architecture.
+
+All diagrams must reflect actual implementation.
+
+---
+
+# 10. EXPLAIN HOW THE CODE IMPLEMENTS THE BUSINESS
+
+Create detailed source-code documentation.
+
+For each major source-code module explain:
+
+- File path.
+- Functionality.
+- Main functions.
+- Dependencies.
+- Inputs and outputs.
+- APIs.
+- Database operations.
+- AI-agent connections.
+- Business workflow connection.
+- Implementation status.
+
+Create:
+`documentation/SOURCE_CODE_GUIDE.md`
+
+Also document frontend, backend, AI engine, database, APIs, authentication, and integrations separately.
+
+---
+
+# 11. UPDATE ALL DOCUMENTATION FILES
+
+Create or update:
+
+- README.md
+- documentation/SYSTEM_ARCHITECTURE.md
+- documentation/COMPLETE_BUSINESS_WORKFLOW.md
+- documentation/AI_AGENT_ARCHITECTURE.md
+- documentation/SOURCE_CODE_GUIDE.md
+- documentation/FRONTEND_DOCUMENTATION.md
+- documentation/BACKEND_DOCUMENTATION.md
+- documentation/AI_ENGINE_DOCUMENTATION.md
+- documentation/DATABASE_DOCUMENTATION.md
+- documentation/API_DOCUMENTATION.md
+- documentation/ROLE_PERMISSION_MATRIX.md
+- documentation/HUMAN_APPROVAL_WORKFLOW.md
+- documentation/SERVICE_DELIVERY_WORKFLOW.md
+- documentation/TESTING_REPORT.md
+- documentation/KNOWN_LIMITATIONS.md
+- documentation/ROADMAP.md
+
+Update existing documentation instead of creating unnecessary duplicate files.
+
+---
+
+# 12. TEST AND VERIFY THE DOCUMENTATION
+
+Verify:
+- Every important file path.
+- Every documented API.
+- Every AI agent.
+- Every database model.
+- Every role permission.
+- Every workflow connection.
+- Every Mermaid diagram.
+- Every internal Markdown link.
+- Every setup command.
+- Every testing claim.
+
+Clearly distinguish:
+- Implemented and verified.
+- Implemented but not verified.
+- Partially implemented.
+- Planned.
+- Not implemented.
+
+Do not claim that CompanyOS is fully autonomous or production-ready without evidence.
+
+---
+
+# 13. FINAL PRODUCT POSITIONING
+
+The final README must communicate this vision:
+
+**CompanyOS is not an AI tool used by a traditional service firm. It is an AI-operated service firm in which coordinated agents perform complete business workflows, employees handle necessary operational work, and humans provide judgment and authorization where required.**
+
+The platform aims to automate the entire service delivery lifecycle, from customer onboarding to final deliverable delivery.
+
+The main README must make this vision clear to:
+- Hackathon judges.
+- Developers.
+- Investors.
+- Customers.
+- New team members.
+
+FINAL RULE:
+
+Correct ALL README files and supporting documentation based on the actual source code and the Homingo Hackathon Edition 01 — Agents track challenge.
+
+Do not modify working application functionality during this documentation task.
+
+Do not expose environment secrets.
+
+Do not force-push to GitHub.
