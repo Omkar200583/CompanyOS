@@ -1,0 +1,46 @@
+# One-command stack: MongoDB + AI engine + backend + frontend.
+#   AI_ENGINE_SECRET=$(openssl rand -hex 32) JWT_SECRET=$(openssl rand -hex 32) docker compose up --build
+# Frontend: http://localhost:5173   Backend: http://localhost:5000   AI engine: internal only (also on 8000)
+services:
+  mongo:
+    image: mongo:7
+    volumes: ["mongo-data:/data/db"]
+    healthcheck: { test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"], interval: 5s, retries: 10 }
+  ai-engine:
+    image: node:22-alpine
+    working_dir: /app
+    volumes: ["./ai-engine:/app"]
+    command: sh -c "npm install && npm run dev"
+    environment:
+      PORT: 8000
+      MONGO_URI: mongodb://mongo:27017/companyos-ai
+      AI_ENGINE_SECRET: ${AI_ENGINE_SECRET:?set AI_ENGINE_SECRET (openssl rand -hex 32)}
+      BACKEND_URL: http://backend:5000
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+    depends_on: { mongo: { condition: service_healthy } }
+    ports: ["8000:8000"]
+  backend:
+    image: node:22-alpine
+    working_dir: /app
+    volumes: ["./backend:/app"]
+    command: sh -c "npm install && npm run dev"
+    environment:
+      PORT: 5000
+      MONGO_URI: mongodb://mongo:27017/companyos-backend
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET (openssl rand -hex 32)}
+      AI_ENGINE_URL: http://ai-engine:8000
+      AI_ENGINE_SECRET: ${AI_ENGINE_SECRET:?set AI_ENGINE_SECRET}
+      FRONTEND_URL: http://localhost:5173
+    depends_on: [ai-engine]
+    ports: ["5000:5000"]
+  frontend:
+    image: node:22-alpine
+    working_dir: /app
+    volumes: ["./frontend:/app"]
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    environment:
+      VITE_API_URL: http://localhost:5000/api/v1
+    depends_on: [backend]
+    ports: ["5173:5173"]
+volumes:
+  mongo-data:

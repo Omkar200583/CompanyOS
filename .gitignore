@@ -1,0 +1,37 @@
+﻿# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Build and test output
+dist/
+build/
+coverage/
+.cache/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Database and local data
+.data/
+.data-test/
+data/
+
+# Archives and temporary files
+*.zip
+*.tmp
+
+# Git and operating system
+.DS_Store
+Thumbs.db

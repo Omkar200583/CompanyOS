@@ -1,0 +1,6 @@
+/* ===== CompanyOS Vendor application — professional partner portal theming ===== */
+.co-vendor{--co-accent:#0E7490}
+.co-vendor .co-nav a.active{background:linear-gradient(90deg,rgba(14,116,144,.36),rgba(255,255,255,.05))}
+.co-vendor .co-hero{background:linear-gradient(120deg,rgba(14,116,144,.14),rgba(124,58,237,.08));
+  border:1px solid var(--border);border-radius:14px;padding:16px 18px;display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.co-vendor .co-hero h2{margin:0;font-size:17px}
