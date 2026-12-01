@@ -1,0 +1,22 @@
+/* ===== CompanyOS Customer application — modern service portal theming ===== */
+.co-customer{--co-accent:#0D9488}
+.co-customer .co-nav a.active{background:linear-gradient(90deg,rgba(13,148,136,.34),rgba(255,255,255,.05))}
+.co-customer .co-hero{background:linear-gradient(120deg,rgba(13,148,136,.13),rgba(37,99,235,.08));
+  border:1px solid var(--border);border-radius:14px;padding:18px;display:flex;gap:16px;justify-content:space-between;
+  align-items:center;flex-wrap:wrap}
+.co-customer .co-hero h2{margin:0;font-size:18px}
+.co-customer .co-svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.co-customer .co-svc-card{border:1px solid var(--border);border-radius:13px;padding:15px;display:grid;gap:8;background:var(--surface)}
+.co-customer .co-svc-card:hover{border-color:var(--co-accent)}
+.co-customer .co-timeline{display:grid;gap:0;margin-top:6px}
+.co-customer .co-tl-step{display:flex;gap:12px;position:relative;padding:0 0 18px 0}
+.co-customer .co-tl-step:last-child{padding-bottom:0}
+.co-customer .co-tl-dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:0 0 26px;
+  background:var(--bg);border:2px solid var(--border);color:var(--muted);font-size:12px;font-weight:700;z-index:1}
+.co-customer .co-tl-step.done .co-tl-dot{background:var(--success-soft);border-color:var(--success);color:var(--success)}
+.co-customer .co-tl-step.current .co-tl-dot{background:color-mix(in srgb,var(--co-accent) 15%,transparent);
+  border-color:var(--co-accent);color:var(--co-accent)}
+.co-customer .co-tl-step::before{content:"";position:absolute;left:12px;top:26px;bottom:0;width:2px;background:var(--border)}
+.co-customer .co-tl-step:last-child::before{display:none}
+.co-customer .co-tl-body b{font-size:13.5px;text-transform:capitalize}
+.co-customer .co-tl-body .cellsub{font-size:12px}

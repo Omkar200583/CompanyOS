@@ -1,0 +1,13 @@
+{
+  "name": "companyos",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "install:all": "npm --prefix backend install && npm --prefix ai-engine install && npm --prefix frontend install",
+    "dev": "node scripts/dev.mjs",
+    "check": "node scripts/check.mjs",
+    "test:all": "npm --prefix backend test && npm --prefix ai-engine test && npm --prefix frontend test",
+    "docker": "docker compose up --build"
+  }
+}

@@ -1,0 +1,4 @@
+﻿date,invoice_number,vendor,description,amount,currency,status
+2026-12-01,INV-P-2001,Metro Supplies,Office supplies,4500.00,INR,PAID
+2026-12-02,INV-P-2002,CloudHost India,Hosting,3200.00,INR,PAID
+2026-12-04,INV-P-2003,Northstar Logistics,Delivery charges,1800.00,INR,PENDING

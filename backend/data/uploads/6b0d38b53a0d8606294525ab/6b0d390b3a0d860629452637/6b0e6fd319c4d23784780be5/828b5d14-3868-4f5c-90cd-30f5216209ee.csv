@@ -1,0 +1,5 @@
+﻿date,invoice_number,customer,description,amount,currency,status
+2026-12-01,INV-S-1001,Aarav Retail,Product sale,15000.00,INR,PAID
+2026-12-02,INV-S-1002,BluePeak Studio,Consulting service,25000.00,INR,PAID
+2026-12-03,INV-S-1003,Cedar Foods,Product sale,10000.00,INR,PAID
+2026-12-05,INV-S-1004,Delta Traders,Monthly support,12000.00,INR,PENDING

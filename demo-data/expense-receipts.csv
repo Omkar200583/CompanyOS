@@ -1,0 +1,5 @@
+﻿date,expense_id,description,amount,currency,payment_method
+2026-12-01,EXP-3001,Internet bill,1500.00,INR,BANK
+2026-12-02,EXP-3002,Office rent,10000.00,INR,BANK
+2026-12-03,EXP-3003,Software subscription,2000.00,INR,CARD
+2026-12-04,EXP-3004,Local travel,750.00,INR,CASH

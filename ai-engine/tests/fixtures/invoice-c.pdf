@@ -1,0 +1,76 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 641 >>
+stream
+BT
+/F1 11 Tf
+14 TL
+40 800 Td
+/F2 14 Tf
+(TAX INVOICE) Tj
+T*
+/F1 11 Tf
+(Kaveri Enterprises) Tj
+T*
+(GSTIN: 29AAECK1234F1Z5) Tj
+T*
+(Invoice Number: KV-2026-0177) Tj
+T*
+(Invoice Date: 10/11/2026) Tj
+T*
+(Due Date: 10/12/2026) Tj
+T*
+() Tj
+T*
+(Item                          Qty    Rate          Amount) Tj
+T*
+(Industrial UPS 15kVA          1      45,559.32     45,559.32) Tj
+T*
+(Precision AC Unit             2      9,000.00      18,000.00) Tj
+T*
+() Tj
+T*
+(Subtotal: Rs 63,559.32) Tj
+T*
+(Taxable Amount: Rs 63,559.32) Tj
+T*
+(IGST \(18%\): Rs 11,440.68) Tj
+T*
+(Total Tax: Rs 11,440.68) Tj
+T*
+(Grand Total: Rs 75,000.00) Tj
+T*
+(Currency: INR) Tj
+T*
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1088
+%%EOF

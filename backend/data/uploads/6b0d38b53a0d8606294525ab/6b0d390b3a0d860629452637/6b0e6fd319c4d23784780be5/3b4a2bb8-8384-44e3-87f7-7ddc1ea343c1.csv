@@ -1,0 +1,6 @@
+﻿date,account,reference,debit,credit,running_balance
+2026-11-30,Opening balance,Opening balance,50000.00,0.00,50000.00
+2026-12-01,Sales income,INV-S-1001,0.00,15000.00,65000.00
+2026-12-01,Office supplies,INV-P-2001,4500.00,0.00,60500.00
+2026-12-02,Consulting income,INV-S-1002,0.00,25000.00,85500.00
+2026-12-02,Office rent,EXP-3002,10000.00,0.00,75500.00

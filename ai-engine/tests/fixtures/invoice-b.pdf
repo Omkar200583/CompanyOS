@@ -1,0 +1,80 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 704 >>
+stream
+BT
+/F1 11 Tf
+14 TL
+40 800 Td
+/F2 14 Tf
+(TAX INVOICE) Tj
+T*
+/F1 11 Tf
+(Nimbus Supplies Pvt Ltd) Tj
+T*
+(GSTIN: 27AABCU9603R1ZM) Tj
+T*
+(Invoice Number: NS-2026-0042) Tj
+T*
+(Invoice Date: 05/11/2026) Tj
+T*
+(Due Date: 05/12/2026) Tj
+T*
+(PO Number: PO-778812) Tj
+T*
+() Tj
+T*
+(Item                          Qty    Rate          Amount) Tj
+T*
+(Server Rack 19in              2      8,000.00      16,000.00) Tj
+T*
+(Cat6 Cable Box 150m           90     100.00        9,000.00) Tj
+T*
+() Tj
+T*
+(Subtotal: Rs 25,000.00) Tj
+T*
+(Taxable Amount: Rs 25,000.00) Tj
+T*
+(CGST \(9%\): Rs 2,250.00) Tj
+T*
+(SGST \(9%\): Rs 2,250.00) Tj
+T*
+(Total Tax: Rs 4,500.00) Tj
+T*
+(Grand Total: Rs 29,500.00) Tj
+T*
+(Currency: INR) Tj
+T*
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1151
+%%EOF

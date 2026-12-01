@@ -1,0 +1,13 @@
+/* ===== CompanyOS Admin application — enterprise command center theming ===== */
+.co-admin{--co-accent:#4F46E5}
+.co-admin .co-nav a.active{background:linear-gradient(90deg,rgba(79,70,229,.34),rgba(255,255,255,.05))}
+.co-admin .co-page-head h1{letter-spacing:-.3px}
+.co-admin .co-hero{background:linear-gradient(120deg,rgba(79,70,229,.12),rgba(124,58,237,.08));
+  border:1px solid var(--border);border-radius:14px;padding:16px 18px;display:flex;gap:16px;
+  justify-content:space-between;align-items:center;flex-wrap:wrap}
+.co-admin .co-hero h2{margin:0;font-size:17px}
+.co-admin .co-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.co-admin .co-kpi{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.co-admin .co-kpi b{font-size:19px;display:block}
+.co-admin .co-kpi small{color:var(--muted);font-size:11.5px}
+.co-admin .co-actions-row{display:flex;gap:8px;flex-wrap:wrap}

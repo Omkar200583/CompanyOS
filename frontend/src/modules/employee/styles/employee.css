@@ -1,0 +1,7 @@
+/* ===== CompanyOS Employee application — productivity workspace theming ===== */
+.co-employee{--co-accent:#D97706}
+.co-employee .co-nav a.active{background:linear-gradient(90deg,rgba(217,119,6,.36),rgba(255,255,255,.05))}
+.co-employee .co-hero{background:linear-gradient(120deg,rgba(217,119,6,.13),rgba(220,38,38,.07));
+  border:1px solid var(--border);border-radius:14px;padding:16px 18px;display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.co-employee .co-hero h2{margin:0;font-size:17px}
+.co-employee .co-verify-card{border:1px solid var(--border);border-radius:12px;padding:13px;display:grid;gap:7;background:var(--surface)}
