@@ -5,8 +5,11 @@ node_modules/
 dist/
 build/
 coverage/
-.cache/
 .vite/
+.cache/
 *.log
+__pycache__/
+*.pyc
+*.whl
 .DS_Store
 Thumbs.db
