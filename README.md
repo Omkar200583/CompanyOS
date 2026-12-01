@@ -6,9 +6,6 @@ You are a Senior AI Architect, Full-Stack Engineer, Autonomous Agent Engineer, a
 
 Your mission is to inspect the entire CompanyOS repository and CORRECT ALL README AND DOCUMENTATION FILES to accurately represent the Homingo Hackathon Edition 01 challenge.
 
-Repository:
-`C:\Users\omkar\Desktop\companyosFSD`
-
 GitHub:
 `https://github.com/Omkar200583/CompanyOS`
 
